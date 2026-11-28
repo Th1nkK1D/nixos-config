@@ -60,6 +60,7 @@ stdenv.mkDerivation (finalAttrs: {
       chmod -R u+w vendor/github.com/egoist/mygo
       patch -p1 -d vendor/github.com/egoist/mygo < ${./mygo-astro.patch}
     '';
+    overrideModAttrs = _: { preBuild = ""; };
 
     vendorHash = "sha256-F8xtFCh48EVyLIBJAjORvbh15TFb7Kp6bm5UbC+bmKQ=";
     subPackages = [ "." ];

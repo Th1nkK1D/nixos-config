@@ -95,6 +95,44 @@
         "type": "github"
       }
     },
+    "hylki": {
+      "inputs": {
+        "hylki-src": "hylki-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795964050,
+        "narHash": "sha256-vym4/hSO1l53+yHHlA1j+MR9D6WTydrzC1rm3wZYX8Q=",
+        "owner": "clementpoiret",
+        "repo": "hylki-flake",
+        "rev": "3809f7a61e868930587d8d96438747b8bc2b9b5f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "clementpoiret",
+        "repo": "hylki-flake",
+        "type": "github"
+      }
+    },
+    "hylki-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795798903,
+        "narHash": "sha256-WKVBWaM1CFG4+OYIt4XBkgXpfEwboJH8D7m2AIsYgvA=",
+        "owner": "hyprlab",
+        "repo": "hylki",
+        "rev": "dd224713b6b94632dbad25d535bf28fdf73b49c6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hyprlab",
+        "ref": "v1.50.1",
+        "repo": "hylki",
+        "type": "github"
+      }
+    },
     "llm-agents": {
       "inputs": {
         "bun2nix": "bun2nix",
@@ -153,6 +191,7 @@
       "inputs": {
         "helium": "helium",
         "home-manager": "home-manager",
+        "hylki": "hylki",
         "llm-agents": "llm-agents",
         "nixpkgs": "nixpkgs_2",
         "spicetify-nix": "spicetify-nix"

@@ -55,7 +55,7 @@ in
           # org.freedesktop.Notifications, so it goes active once the Go daemon
           # claims that name, but org.kde.StatusNotifierWatcher is owned by the
           # quickshell child and appears ~1-2s later. Electron apps that check
-          # for the watcher only once (Slack, Mailspring) lose that race and
+          # for the watcher only once (Slack) lose that race and
           # silently never register a tray item.
           ".config/systemd/user/app-@autostart.service.d/override.conf".text = ''
             [Unit]

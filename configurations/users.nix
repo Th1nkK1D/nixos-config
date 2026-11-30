@@ -149,6 +149,7 @@ in
           gimp
           gitleaks
           gnome-font-viewer
+          gnome-online-accounts-gtk
           gnome-network-displays
           gnome-text-editor
           gnome-themes-extra
@@ -161,6 +162,7 @@ in
           hunspell
           hunspellDicts.en_US
           hunspellDicts.th_TH
+          inputs.hylki.packages.${system}.default
           image_optim
           imagemagick
           inetutils
@@ -177,16 +179,6 @@ in
           libreoffice
           libsecret
           libwebp
-          (mailspring.overrideAttrs (
-            finalAttrs: previousAttrs: {
-              # No full desktop environment: keyring backend can't be auto-detected
-              # https://community.getmailspring.com/t/password-management-error/199
-              postFixup = (previousAttrs.postFixup or "") + ''
-                wrapProgram $out/bin/mailspring \
-                  --add-flags '--password-store="gnome-libsecret"'
-              '';
-            }
-          ))
           micro
           nginx-language-server
           nil
@@ -253,7 +245,6 @@ in
           })
           video-trimmer
           wakatime-cli
-          waydroid-helper
           wget
           wl-clipboard
           wl-mirror

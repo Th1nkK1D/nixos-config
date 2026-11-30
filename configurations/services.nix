@@ -31,7 +31,11 @@
       };
     };
     geoclue2.enable = true;
-    gnome.gnome-keyring.enable = true;
+    gnome = {
+      # Hylki signs in to Google through it; add accounts with gnome-online-accounts-gtk
+      gnome-online-accounts.enable = true;
+      gnome-keyring.enable = true;
+    };
     gvfs.enable = true;
     keybase.enable = true;
     kbfs.enable = true;

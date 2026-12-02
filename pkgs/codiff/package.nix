@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "codiff";
-  version = "1.20.2";
+  version = "1.22.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nkzw-tech";
     repo = "codiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-M1gP0QsMOViYLNmkk8+W29APeM/Oe2dq+yG6lahAEHk=";
+    hash = "sha256-GF4Yv8oM73OhgM9gEe+ZoGNHV4rQ5AZ7UCQkBzFu5lY=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -72,9 +72,9 @@ stdenv.mkDerivation (finalAttrs: {
   # and never load a local dev server in place of the bundled renderer
   postPatch = ''
     substituteInPlace bin/codiff.js \
-      --replace-fail "const { default: electron } = await import('electron');" \
-        "const electron = '${placeholder "out"}/lib/codiff/codiff-app';" \
-      --replace-fail "spawn(electron, [root], {" "spawn(electron, [], {" \
+      --replace-fail "packaged ? nativeExecutable : (await import('electron')).default;" \
+        "'${placeholder "out"}/lib/codiff/codiff-app';" \
+      --replace-fail "spawn(executable, packaged ? [] : [root], {" "spawn(executable, [], {" \
       --replace-fail " || (await detectDevServer(DEV_SERVER_URL))" ""
 
     # The in-app terminal helper would link the bare script, which needs a system node

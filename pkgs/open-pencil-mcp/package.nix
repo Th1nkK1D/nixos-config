@@ -7,18 +7,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "open-pencil-mcp";
-  version = "0.17.0";
+  version = "0.18.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@open-pencil/mcp/-/mcp-${finalAttrs.version}.tgz";
-    hash = "sha256-TJjKOdSP5S/3ISpP7B1KtkCjx7FGOmis0CDfaXiV07o=";
+    hash = "sha256-4Lzzzx7hNseegu+WYvmfbyS0X23QsA5TfjHTxW52GC0=";
   };
 
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-OrG6TSChUDRyx9cx+2T++rpUg2Vt7Xt/htVjjqg+PLs=";
+  npmDepsHash = "sha256-MukPy80VLjQO8Rr1PAcjiy1aW3bweDL1MZ9P3bfU3Rs=";
   npmFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
 

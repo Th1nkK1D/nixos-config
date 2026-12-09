@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "codiff";
-  version = "1.22.0";
+  version = "1.23.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,7 +40,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nkzw-tech";
     repo = "codiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-GF4Yv8oM73OhgM9gEe+ZoGNHV4rQ5AZ7UCQkBzFu5lY=";
+    hash = "sha256-ZlawvSgaUFVHKSL/Y254ktRFHzZ9Oj9ex7l/bgABTaM=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -79,7 +79,7 @@ stdenv.mkDerivation (finalAttrs: {
 
     # The in-app terminal helper would link the bare script, which needs a system node
     substituteInPlace electron/main/terminal-helper.cjs \
-      --replace-fail "join(root, 'bin/codiff.js')" "'${placeholder "out"}/bin/codiff'"
+      --replace-fail "windows ? 'codiff.cmd' : 'codiff.js'" "windows ? 'codiff.cmd' : '../../../bin/codiff'"
   ''
   + lib.optionalString withAutoHideMenuBar ''
     # Hide the menu bar like on other platforms; press Alt to reveal it
@@ -111,9 +111,10 @@ stdenv.mkDerivation (finalAttrs: {
   installPhase = ''
     runHook preInstall
 
-    mkdir -p $out/lib/codiff/core/lib
-    cp -r package.json bin claude codex config dist electron opencode pi node_modules $out/lib/codiff
-    cp core/lib/narrative-walkthrough-diff.cjs $out/lib/codiff/core/lib
+    mkdir -p $out/lib/codiff/core/{lib,walkthrough}
+    cp -r package.json agy bin claude codex config dist electron opencode pi node_modules $out/lib/codiff
+    cp core/lib/{narrative-walkthrough-diff.js,generated-paths.json} $out/lib/codiff/core/lib
+    cp core/walkthrough/narrative-walkthrough.schema.json $out/lib/codiff/core/walkthrough
     rm -r $out/lib/codiff/electron/__tests__
     # Addon sources and the 58M of macOS and Windows prebuilds
     rm -r $out/lib/codiff/node_modules/{node-addon-api,native-keymap/{deps,src},node-pty/{deps,node-addon-api,prebuilds,scripts,src,third_party}}
@@ -133,6 +134,8 @@ stdenv.mkDerivation (finalAttrs: {
       --suffix PATH : ${runtimePath} \
       --add-flags $out/lib/codiff/bin/codiff.js
 
+    # The source tree holds the Rust terminal mode, which the launcher would cargo build
+    export CODIFF_DESKTOP_CLI=1
     installShellCompletion --cmd codiff \
       --bash <(node bin/codiff.js --completions bash) \
       --fish <(node bin/codiff.js --completions fish) \

@@ -12,6 +12,7 @@ My NixOS configuration, plus a few packages that aren't in nixpkgs yet.
 | [open-pencil-desktop](https://openpencil.dev) | Open-source design editor for .fig and .pen files with built-in AI, with its MCP server on PATH |
 | [open-pencil-mcp](https://github.com/open-pencil/open-pencil/tree/main/packages/mcp) | MCP server for OpenPencil desktop automation |
 | [strata](https://github.com/lgse/strata) | Fast, keyboard-first file manager for modern Linux desktops |
+| [unlighthouse](https://unlighthouse.dev) | Scan a whole website with Google Lighthouse for performance, accessibility and SEO |
 
 All packages are `x86_64-linux` only. There is no binary cache, so Nix builds them on your machine.
 

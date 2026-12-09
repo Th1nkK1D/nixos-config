@@ -5,6 +5,7 @@
   pkg-config,
   wrapGAppsHook4,
   nix-update-script,
+  alsa-lib,
   bubblewrap,
   cairo,
   ffmpeg,
@@ -16,12 +17,22 @@
   gtk4,
   gtksourceview5,
   imagemagick,
+  libGL,
+  libpulseaudio,
   libraw,
   librsvg,
+  libx11,
+  libxcb,
+  libxcursor,
+  libxi,
+  libxkbcommon,
+  oniguruma,
   pango,
   poppler,
   squashfs-tools,
   util-linux,
+  vulkan-loader,
+  wayland,
   xdg-terminal-exec,
   xdg-utils,
   # RAR extraction and CBR covers compile in RARLAB's non-free UnRAR source
@@ -41,16 +52,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "strata";
-  version = "1.2.2";
+  version = "1.3.1";
 
   src = fetchFromGitHub {
     owner = "lgse";
     repo = "strata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-V5FcVvY099hyylEcTWkPckslHhXsYIJLfgh3zlO+dGY=";
+    hash = "sha256-l4idNVWaRMA5Fc1Dmr1PEO2kPm+stDkeDUfMsV6TS3s=";
   };
 
-  cargoHash = "sha256-Rju62A+SzBo03iD82iwCK2s5nogeyE8yMhpZ0svKxDs=";
+  cargoHash = "sha256-O1Fco+eJWQiD+kqB3LMdbEXp2XcZGy9SHR1LZd4xvko=";
 
   buildNoDefaultFeatures = !enableUnfree;
 
@@ -60,6 +71,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
   postPatch = ''
     substituteInPlace crates/strata-core/src/trusted_command.rs \
       --replace-fail '"/run/current-system/sw/bin",' '"/run/current-system/sw/bin", "${bubblewrap}/bin", "${xdg-utils}/bin",'
+  '';
+
+  # rune-fx includes shaders from its sibling crate by workspace path, but the
+  # vendored copies carry a version suffix
+  preBuild = ''
+    ln -s rune-0.0.1 $NIX_BUILD_TOP/${finalAttrs.cargoDeps.name}/source-git-0/rune
   '';
 
   # The preview sandbox defaults to an FHS host (/usr bind, /usr/bin PATH,
@@ -90,6 +107,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
     gst_all_1.gst-libav
     gtk4
     gtksourceview5
+    libxkbcommon
+    oniguruma
     pango
     poppler
   ];
@@ -124,9 +143,26 @@ rustPlatform.buildRustPackage (finalAttrs: {
     echo 'manager = "Nix"' | install -Dm644 /dev/stdin $out/share/strata/install-source.toml
   '';
 
-  # "Open terminal here" shells out to xdg-terminal-exec
+  # "Open terminal here" shells out to xdg-terminal-exec. The Rune renderer
+  # dlopens its windowing, GPU and audio libraries at runtime
   preFixup = ''
-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ xdg-terminal-exec ]}")
+    gappsWrapperArgs+=(
+      --prefix PATH : "${lib.makeBinPath [ xdg-terminal-exec ]}"
+      --prefix LD_LIBRARY_PATH : "${
+        lib.makeLibraryPath [
+          alsa-lib
+          libGL
+          libpulseaudio
+          libx11
+          libxcb
+          libxcursor
+          libxi
+          libxkbcommon
+          vulkan-loader
+          wayland
+        ]
+      }"
+    )
   '';
 
   passthru.updateScript = nix-update-script { };

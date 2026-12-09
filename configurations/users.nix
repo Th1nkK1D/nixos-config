@@ -122,7 +122,6 @@ in
           bat
           beeper
           blanket
-          browse
           bruno
           bun
           caddy
@@ -258,6 +257,7 @@ in
           herdr
           hunk
           nono
+          opencode-browse
           rtk
         ]);
     };

@@ -54,12 +54,6 @@ let
     nonoArgs = [ "--allow-cwd" ];
     tmpDir = "/tmp/pi-$(id -u)";
   };
-  helium = inputs.helium.packages.${system}.default.override {
-    # Upstream passes this flag through a shell-expansion idiom, but
-    # wrapGAppsHook3 builds a makeBinaryWrapper that never expands it, so the
-    # browser silently falls back to XWayland and never sees the output scale.
-    flags = [ "--ozone-platform-hint=auto" ];
-  };
 in
 {
   environment.sessionVariables.JUPYTER_PATH = pkgs.jupyter-kernel.create {
@@ -162,7 +156,7 @@ in
           grim
           grc
           gthumb
-          helium
+          inputs.helium.packages.${system}.default
           httpie
           hunspell
           hunspellDicts.en_US

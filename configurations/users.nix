@@ -12,6 +12,16 @@ let
   arkWithPackages = pkgs.ark.override { R = rWithPackages; };
   system = pkgs.stdenv.hostPlatform.system;
   llmAgents = inputs.llm-agents.packages.${system};
+  # msga picks fallback fonts by its own ranking, not fontconfig; put IBM Plex Sans Thai Looped ahead of Noto Sans Thai
+  msga = inputs.msga.packages.${system}.default.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace src/text/fonts.cpp --replace-fail \
+        '        return 40;' \
+        '        return 40;
+          if (!std::strcmp(n, "ibm plex sans thai looped"))
+              return 5;'
+    '';
+  });
   nonoWrap = import ../helpers/nono-wrap.nix {
     inherit pkgs;
     inherit (llmAgents) nono;
@@ -49,10 +59,6 @@ let
     # wrapGAppsHook3 builds a makeBinaryWrapper that never expands it, so the
     # browser silently falls back to XWayland and never sees the output scale.
     flags = [ "--ozone-platform-hint=auto" ];
-  };
-  spicedSpotify = inputs.spicetify-nix.lib.mkSpicetify pkgs {
-    theme = inputs.spicetify-nix.legacyPackages.${system}.themes.sleek;
-    colorScheme = "Greener";
   };
 in
 {
@@ -179,6 +185,7 @@ in
           libsecret
           libwebp
           micro
+          msga
           nginx-language-server
           nil
           nixd
@@ -221,8 +228,7 @@ in
           share-preview
           showtime
           skills
-          slack
-          spicedSpotify
+          inputs.spotifast.packages.${system}.default
           strata
           tabularis
           ungoogled-chromium

@@ -131,6 +131,26 @@
         "type": "github"
       }
     },
+    "msga": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796839832,
+        "narHash": "sha256-brFmXF+10sk83UP1PC9o6kK4FDRwnlJ8hytSFNKwaEw=",
+        "owner": "punarinta",
+        "repo": "make-slack-great-again",
+        "rev": "5c7494bd55db2794cdc62d59399268ade25276cb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "punarinta",
+        "repo": "make-slack-great-again",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796459985,
@@ -169,47 +189,54 @@
         "home-manager": "home-manager",
         "hylki": "hylki",
         "llm-agents": "llm-agents",
+        "msga": "msga",
         "nixpkgs": "nixpkgs_2",
-        "spicetify-nix": "spicetify-nix"
+        "spotifast": "spotifast"
       }
     },
-    "spicetify-nix": {
+    "rust-overlay": {
+      "inputs": {
+        "nixpkgs": [
+          "spotifast",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795860178,
+        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "oxalica",
+        "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "spotifast": {
       "inputs": {
         "nixpkgs": [
           "nixpkgs"
         ],
-        "systems": "systems_2"
+        "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796562189,
-        "narHash": "sha256-0k9qDhBBmtW00gO8/4ad3su0YPDkk+fj4J8Dkh0DV+M=",
-        "owner": "Gerg-L",
-        "repo": "spicetify-nix",
-        "rev": "a14e0837b28bfcb8ba2fffde0f8d74a114a54cc9",
+        "lastModified": 1796642318,
+        "narHash": "sha256-X6XndCGfOOcXsmMnYBCr9apMdFBciAVHi8fFdGnH7Bc=",
+        "owner": "crmne",
+        "repo": "spotifast",
+        "rev": "5cfb0302ccc986df02714f7cd80d95fddd732f83",
         "type": "github"
       },
       "original": {
-        "owner": "Gerg-L",
-        "repo": "spicetify-nix",
+        "owner": "crmne",
+        "repo": "spotifast",
         "type": "github"
       }
     },
     "systems": {
-      "locked": {
-        "lastModified": 1791244623,
-        "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",
-        "owner": "nix-systems",
-        "repo": "default",
-        "rev": "d36eeed142f88b5a636f2e3856a53c61654cf29b",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nix-systems",
-        "repo": "default",
-        "type": "github"
-      }
-    },
-    "systems_2": {
       "locked": {
         "lastModified": 1791244623,
         "narHash": "sha256-uuanbkFk8a313Zfrxdcz8Us/yQtaxNnKJtX8v0ZPpd8=",

@@ -13,7 +13,6 @@
         8000
         8080
         9300 # Packet
-        57621 # Spotify
       ];
       # Packet
       allowedUDPPorts = [

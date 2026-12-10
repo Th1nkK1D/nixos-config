@@ -9,15 +9,19 @@
       url = "github:oxcl/nix-flake-helium-browser";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    spicetify-nix = {
-      url = "github:Gerg-L/spicetify-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     hylki = {
       url = "github:clementpoiret/hylki-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     llm-agents.url = "github:numtide/llm-agents.nix";
+    msga = {
+      url = "github:punarinta/make-slack-great-again";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    spotifast = {
+      url = "github:crmne/spotifast";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

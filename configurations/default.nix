@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -25,4 +25,11 @@
 
   # KBFS workaround https://github.com/NixOS/nixpkgs/issues/278277
   systemd.user.services.kbfs.serviceConfig.PrivateTmp = lib.mkForce false;
+  # kbfs execs fusermount, but nixpkgs only wraps fuse3's fusermount3 now
+  security.wrappers.fusermount = {
+    owner = "root";
+    group = "root";
+    setuid = true;
+    source = "${lib.getBin pkgs.fuse3}/bin/fusermount3";
+  };
 }

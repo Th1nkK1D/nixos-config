@@ -227,27 +227,13 @@ in
           tabularis
           ungoogled-chromium
           uv
-          # Patch Vesktop desktop entry for firejail wrap
-          (pkgs.makeDesktopItem {
-            name = "vesktop";
-            desktopName = "Vesktop";
-            exec = "vesktop %U";
-            icon = "${pkgs.vesktop}/share/icons/hicolor/256x256/apps/vesktop.png";
-            startupWMClass = "Vesktop";
-            genericName = "Internet Messenger";
-            categories = [
-              "Network"
-              "InstantMessaging"
-              "Chat"
-            ];
-            mimeTypes = [ "x-scheme-handler/discord" ];
-          })
           video-trimmer
           wakatime-cli
           wget
           wl-clipboard
           wl-mirror
           xwayland-satellite
+          inputs.yapfast.packages.${system}.default
           zed-editor
           zoom-us
         ]

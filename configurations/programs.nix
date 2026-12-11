@@ -8,20 +8,6 @@
       excludePackages = with pkgs; [ matugen ];
       systemd.enable = true;
     };
-    firejail = {
-      enable = true;
-      wrappedBinaries = {
-        # Bypass Tailscale
-        # https://github.com/tailscale/tailscale/issues/10396#issuecomment-3871203280
-        vesktop = {
-          executable = "${pkgs.vesktop}/bin/vesktop";
-          extraArgs = [
-            "--net=wlp2s0"
-            "--noprofile"
-          ];
-        };
-      };
-    };
     gnome-disks.enable = true;
     gpu-screen-recorder.enable = true;
     kdeconnect.enable = true;

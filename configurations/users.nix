@@ -75,28 +75,6 @@ in
     };
   };
 
-  # Access tokens last ~8h and only a claude CLI run renews the file that
-  # usage widgets (dux) read
-  systemd.user = {
-    services.claude-token-refresh = {
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${llmAgents.claude-code}/bin/claude auth status";
-        StandardOutput = "null";
-        Restart = "on-failure";
-        RestartSec = "1min";
-      };
-    };
-    timers.claude-token-refresh = {
-      wantedBy = [ "timers.target" ];
-      timerConfig = {
-        OnStartupSec = "1min";
-        OnCalendar = "hourly";
-        Persistent = true;
-      };
-    };
-  };
-
   users = {
     users.lkz = {
       isNormalUser = true;

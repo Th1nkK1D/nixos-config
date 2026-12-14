@@ -18,10 +18,6 @@
       url = "github:punarinta/make-slack-great-again";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    spotifast = {
-      url = "github:crmne/spotifast";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     yapfast = {
       url = "github:yapfast/yapfast";
       inputs.nixpkgs.follows = "nixpkgs";

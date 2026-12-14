@@ -222,7 +222,7 @@ in
           share-preview
           showtime
           skills
-          inputs.spotifast.packages.${system}.default
+          spotifast
           strata
           tabularis
           ungoogled-chromium

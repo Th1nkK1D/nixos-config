@@ -77,11 +77,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796790674,
-        "narHash": "sha256-QaGnMLLsQ5OAAZmbvCPVN3gzJbgQKctlXnc/ObujPvY=",
+        "lastModified": 1797038586,
+        "narHash": "sha256-BAeblF1vhRSieACIPO/f7nRQf3Sg+SjUnzUfTohkbkg=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "24e60be4c1e46ad242ef55631be1eabcb5f4065e",
+        "rev": "0b24159c6be524bdfa9f757e679c3d3f35cae85e",
         "type": "github"
       },
       "original": {
@@ -97,11 +97,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796843479,
-        "narHash": "sha256-GZLWyoz9Zjaru6i1LkHcA//IEbPOByD6GKqlFXlufBQ=",
+        "lastModified": 1797027236,
+        "narHash": "sha256-E5yY8RScqOwJPS5W9ezTBz6I9/9xbcoN0gZKenMk/wU=",
         "owner": "clementpoiret",
         "repo": "hylki-flake",
-        "rev": "26da3dbd116df739316c76d162f67b98e54327c4",
+        "rev": "46218ad2f32a9240bef0721538f844cf96fe6b2c",
         "type": "github"
       },
       "original": {
@@ -118,11 +118,11 @@
         "systems": "systems"
       },
       "locked": {
-        "lastModified": 1796993132,
-        "narHash": "sha256-Y/M9Gz/HSZfmsW3wlGARfJe+W9x+XY3osBjzOyGcAtw=",
+        "lastModified": 1797070823,
+        "narHash": "sha256-/B+y7dI1eHfbuZ7MEiYqpQCgeBhGR4QiaCD9+ceXsrM=",
         "owner": "numtide",
         "repo": "llm-agents.nix",
-        "rev": "2bc8d3a15ef31587a65e7e3804a087eac103b169",
+        "rev": "58a16a31ac76f5b75393c8351f836236ea570650",
         "type": "github"
       },
       "original": {
@@ -138,11 +138,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797001703,
-        "narHash": "sha256-wmyzsRhlOZ4AZUc8JqsWGpJ3x6SZSFwgDOQ77V7Bg3Q=",
+        "lastModified": 1797079056,
+        "narHash": "sha256-rRg1gSWKlTsxhAMLjms7iewLZWzh6bINpZNSkyrbxm8=",
         "owner": "punarinta",
         "repo": "make-slack-great-again",
-        "rev": "311a6df8bca996ff6ed8ddd40c8c92014eb2235b",
+        "rev": "5f2bbeb08aa78a2608524fb1f1d2e846aa8c049f",
         "type": "github"
       },
       "original": {
@@ -191,32 +191,10 @@
         "llm-agents": "llm-agents",
         "msga": "msga",
         "nixpkgs": "nixpkgs_2",
-        "spotifast": "spotifast",
         "yapfast": "yapfast"
       }
     },
     "rust-overlay": {
-      "inputs": {
-        "nixpkgs": [
-          "spotifast",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1795860178,
-        "narHash": "sha256-ohgonNy3+RvquNpQVDOiI7lanO246mw1qZ/RaBIXUFE=",
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "rev": "f88aa8dea8f4136a0897fd7baddb3a07481f29f6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "oxalica",
-        "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "rust-overlay_2": {
       "inputs": {
         "nixpkgs": [
           "yapfast",
@@ -234,27 +212,6 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
-        "type": "github"
-      }
-    },
-    "spotifast": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "rust-overlay": "rust-overlay"
-      },
-      "locked": {
-        "lastModified": 1796928386,
-        "narHash": "sha256-T/TiYnJ10fYcjLI1zrD95rgGez+JwcDHjbfK2LYTIAY=",
-        "owner": "crmne",
-        "repo": "spotifast",
-        "rev": "7a1ea4083723e237a96d580bd89741eef745c67a",
-        "type": "github"
-      },
-      "original": {
-        "owner": "crmne",
-        "repo": "spotifast",
         "type": "github"
       }
     },
@@ -278,14 +235,14 @@
         "nixpkgs": [
           "nixpkgs"
         ],
-        "rust-overlay": "rust-overlay_2"
+        "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1796875425,
-        "narHash": "sha256-7IyqOuHGPV7882M3qCP7lf/bUx9U5aRaNpH/6JBnZUs=",
+        "lastModified": 1797068616,
+        "narHash": "sha256-yfUXQDqyGLCZz9q4HM3gKRZ2YvEZc4uYJfU0K+MoROI=",
         "owner": "yapfast",
         "repo": "yapfast",
-        "rev": "c02ce74c66a61f44b81b772fd40781e47e3c7505",
+        "rev": "62257240eb49616aa1808c345e0310c974f3b743",
         "type": "github"
       },
       "original": {

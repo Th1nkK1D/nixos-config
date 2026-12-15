@@ -93,6 +93,7 @@ in
         with pkgs;
         [
           act
+          amberol
           android-studio
           android-tools
           arkWithPackages

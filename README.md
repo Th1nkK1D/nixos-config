@@ -18,13 +18,13 @@ All packages are `x86_64-linux` only. There is no binary cache, so Nix builds th
 
 Kero is built from source with a few patches (Chroma highlighting for more languages, soft-wrapped long lines), and hides its window buttons by default, since they are of no use on a tiling compositor like niri. Set `KERO_WINDOW_CONTROLS=1` to show them. Its libghostty and fonts come from the release tarball.
 
-Strata is unfree: its RAR extraction compiles in RARLAB's UnRAR code, whose license isn't free software ([lgse/strata#1327](https://github.com/lgse/strata/issues/1327)). You need to allow unfree packages to use it.
+Strata's RAR extraction compiles in RARLAB's UnRAR code, whose license isn't free software ([lgse/strata#1327](https://github.com/lgse/strata/issues/1327)), so it is off by default. To enable it, use `strata.override { enableUnfree = true; }` with `allowUnfree` set.
 
 ### Try one
 
 ```sh
 nix run github:Th1nkK1D/nixos-config#codiff
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:Th1nkK1D/nixos-config#strata
+nix run github:Th1nkK1D/nixos-config#strata
 ```
 
 ### Add to your flake
@@ -47,10 +47,7 @@ NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:Th1nkK1D/nixos-config#strata
           (
             { pkgs, ... }:
             {
-              nixpkgs = {
-                overlays = [ th1nkk1d.overlays.default ];
-                config.allowUnfree = true; # for strata
-              };
+              nixpkgs.overlays = [ th1nkk1d.overlays.default ];
               environment.systemPackages = [ pkgs.strata ];
             }
           )
@@ -60,7 +57,7 @@ NIXPKGS_ALLOW_UNFREE=1 nix run --impure github:Th1nkK1D/nixos-config#strata
 }
 ```
 
-The overlay builds the packages inside your nixpkgs, so your `nixpkgs.config` (including `allowUnfree`) applies. `packages.<system>.<name>` outputs also exist, but they use a default nixpkgs config, so Strata from there needs `NIXPKGS_ALLOW_UNFREE=1` and `--impure`.
+The overlay builds the packages inside your nixpkgs, so your `nixpkgs.config` applies. `packages.<system>.<name>` outputs also exist, but they use a default nixpkgs config.
 
 ### Strata as the system file manager
 

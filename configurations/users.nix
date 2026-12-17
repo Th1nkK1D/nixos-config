@@ -163,7 +163,7 @@ in
           nil
           nixd
           nixfmt
-          nodejs_24
+          nodejs_26
           nvidia-container-toolkit
           obsidian
           open-pencil-cli

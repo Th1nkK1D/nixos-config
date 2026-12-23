@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "codiff";
-  version = "1.25.0";
+  version = "2.0.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,14 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nkzw-tech";
     repo = "codiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-j26Ll0O6z08MyYrlteTKlBGaqVjP6mob+Jm13o9lIHI=";
+    hash = "sha256-J5stl9bgnZqLm8z4+U5CiJFkwAfuQAzmCzSfWG4j3g0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-u+oSwwXJiQ3RkzrCTl9eZH+nqBJ4gLw7nEz4c4AQmf0=";
+    hash = "sha256-IkQtpzK46mxUuv6EROsH4NoalggIc28rrvRFQN05QJY=";
   };
 
   nativeBuildInputs = [
@@ -74,7 +74,7 @@ stdenv.mkDerivation (finalAttrs: {
     substituteInPlace bin/codiff.js \
       --replace-fail "packaged ? nativeExecutable : (await import('electron')).default;" \
         "'${placeholder "out"}/lib/codiff/codiff-app';" \
-      --replace-fail "spawn(executable, packaged ? [] : [root], {" "spawn(executable, [], {" \
+      --replace-fail "const args = packaged ? [] : [root];" "const args = [];" \
       --replace-fail " || (await detectDevServer(DEV_SERVER_URL))" ""
 
     # The in-app terminal helper would link the bare script, which needs a system node

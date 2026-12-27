@@ -52,16 +52,16 @@ let
 in
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "strata";
-  version = "1.5.0";
+  version = "1.5.1";
 
   src = fetchFromGitHub {
     owner = "lgse";
     repo = "strata";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-rOMz244aGPRDJGiRu1cJUjhLnPeSSp02zn21qIjR4Yo=";
+    hash = "sha256-fmCg9DsWCpfcS0fSgKbcDr1rTJ9D6mrc/ZxZGioDjHc=";
   };
 
-  cargoHash = "sha256-wBzfCGiVC51weyghLiNkpmL7db3C/MCBoWZw3Q2bVxU=";
+  cargoHash = "sha256-LuJ+mPByHeYpnyPBcgZM5+CYCrZr2VeBTgT1zalcGCc=";
 
   buildNoDefaultFeatures = !enableUnfree;
 

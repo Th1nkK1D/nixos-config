@@ -7,18 +7,18 @@
 
 buildNpmPackage (finalAttrs: {
   pname = "open-pencil-cli";
-  version = "0.18.0";
+  version = "0.19.0";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@open-pencil/cli/-/cli-${finalAttrs.version}.tgz";
-    hash = "sha256-Df//vEsbsXxdgGe6Eu0VMRfZDwEqmro/zIVdvSAI/Ds=";
+    hash = "sha256-vUAh9LZYEyszVMyUQQL6w8Col+XhNjHVJQak+k+pBow=";
   };
 
   postPatch = ''
     cp ${./package-lock.json} package-lock.json
   '';
 
-  npmDepsHash = "sha256-5DpjkyJXYfVVvyDqUXAaOg4gyAlsh0HuAAaEhVeyJyw=";
+  npmDepsHash = "sha256-JRdOqcTdRE63eiBBOVNHn4ehMHzNVhroEc20iMrq5HE=";
   npmFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
 

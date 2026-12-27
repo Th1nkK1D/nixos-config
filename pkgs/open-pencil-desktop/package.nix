@@ -21,11 +21,11 @@
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "open-pencil-desktop";
-  version = "0.18.0";
+  version = "0.19.0";
 
   src = fetchurl {
     url = "https://github.com/open-pencil/open-pencil/releases/download/v${finalAttrs.version}/OpenPencil_${finalAttrs.version}_amd64.deb";
-    hash = "sha256-wrJPDGkPm3/bfYYZ4cNItNmMNDkqX7F28Brkgenwd9o=";
+    hash = "sha256-43MzhR5Yg8Mve3ZD7I2KRGYHv7C55z++G69aGnSMw1U=";
   };
 
   nativeBuildInputs = [

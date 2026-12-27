@@ -22,7 +22,7 @@
     packages = with pkgs; [
       cozette
       ibm-plex
-      iosevka
+      iosevka-bin
       (ioskeley-mono.override { width = "SemiCondensed"; }).standard
       nerd-fonts."m+"
       noto-fonts

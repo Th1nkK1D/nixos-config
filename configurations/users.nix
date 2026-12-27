@@ -169,7 +169,6 @@ in
           open-pencil-cli
           open-pencil-desktop
           ouch
-          packet
           papers
           parallel
           pdfarranger

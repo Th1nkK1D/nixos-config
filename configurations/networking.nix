@@ -12,12 +12,6 @@
         5173
         8000
         8080
-        9300 # Packet
-      ];
-      # Packet
-      allowedUDPPorts = [
-        5353
-        5355
       ];
       # KDE Connect
       allowedTCPPortRanges = [

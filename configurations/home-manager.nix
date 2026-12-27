@@ -163,6 +163,7 @@ in
         git = {
           enable = true;
           settings = {
+            checkout.workers = 0;
             credential."https://github.com".helper = "!${pkgs.gh}/bin/gh auth git-credential";
             init.defaultBranch = "main";
             pull.rebase = true;

@@ -25,8 +25,6 @@
             wrapProgram $out/bin/authenticator --unset GTK_USE_PORTAL
           '';
         };
-        # https://github.com/NixOS/nixpkgs/issues/599673
-        syncthingtray = prev.syncthingtray.overrideAttrs { doCheck = false; };
         strata = prev.strata.override { enableUnfree = true; };
         codiff = prev.codiff.override { withAutoHideMenuBar = true; };
         # The desktop entry hardcodes --gtk-single-instance=true, so arguments from

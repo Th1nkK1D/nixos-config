@@ -3,6 +3,7 @@
   stdenv,
   fetchurl,
   fetchFromGitHub,
+  fetchpatch,
   buildGoModule,
   go_1_27,
   autoPatchelfHook,
@@ -52,6 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
       # WakaTime heartbeats through wakatime-cli (when on PATH) for files opened,
       # edited and saved in the viewer
       ./wakatime.patch
+      # Unreleased as of 2.1.36: drop these once a release includes them
+      # Pi icon and conversation titles (egoist/kero#550)
+      (fetchpatch {
+        url = "https://github.com/egoist/kero/commit/6de2a2d2f712a42ee8dc4a5207fe10ff984a4244.patch";
+        hash = "sha256-uVRvmPIC1GXLA6a8Q5nzgIRux6eRmapg6ERINO8S2mM=";
+      })
+      # Drag a Changes row into a pane (egoist/kero#634)
+      (fetchpatch {
+        url = "https://github.com/egoist/kero/commit/8e3220abc80196f5f16a1d1a0f917749e3423394.patch";
+        hash = "sha256-qiAbi4rCYon2cy/vJ/Z2ggJn7zi1FXR6XEXlHeUQPd8=";
+      })
+      # Th1nkK1D/kero#13, adapted to 2.1.36, so it can't be fetched as is
+      ./palette-find-files.patch
     ];
 
     # MyGo is a vendored module, so patch its copy after vendoring (keeps vendorHash).

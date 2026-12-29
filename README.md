@@ -16,7 +16,7 @@ My NixOS configuration, plus a few packages that aren't in nixpkgs yet.
 
 All packages are `x86_64-linux` only. There is no binary cache, so Nix builds them on your machine.
 
-Kero is built from source with a few patches (Chroma highlighting for more languages, soft-wrapped long lines), and hides its window buttons by default, since they are of no use on a tiling compositor like niri. Set `KERO_WINDOW_CONTROLS=1` to show them. Its libghostty and fonts come from the release tarball.
+Kero is built from source with a few patches (Chroma highlighting for more languages, soft-wrapped long lines, a Pi icon, dragging Changes rows into panes, file search in the palette), and hides its window buttons by default, since they are of no use on a tiling compositor like niri. Set `KERO_WINDOW_CONTROLS=1` to show them. Its libghostty and fonts come from the release tarball.
 
 Strata's RAR extraction compiles in RARLAB's UnRAR code, whose license isn't free software ([lgse/strata#1327](https://github.com/lgse/strata/issues/1327)), so it is off by default. To enable it, use `strata.override { enableUnfree = true; }` with `allowUnfree` set.
 

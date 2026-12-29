@@ -1,0 +1,697 @@
+diff --git a/actions.go b/actions.go
+index b7d2286..9168fdc 100644
+--- a/actions.go
++++ b/actions.go
+@@ -50,6 +50,7 @@ func (a *App) run(id string, args map[string]string) {
+ 		a.openProject()
+ 	case "palette.open":
+ 		a.openPalette()
++		a.loadFiles()
+ 	case "conversation.resume":
+ 		a.openConversations()
+ 	case "session.attention":
+diff --git a/docs/changes.md b/docs/changes.md
+index 5b513c0..15f95e8 100644
+--- a/docs/changes.md
++++ b/docs/changes.md
+@@ -40,7 +40,7 @@ Revert works only while no agent in the session is working, so it never races an
+ 
+ ## Files
+ 
+-Press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> for the Files tab: the folder of the pane you're in, its whole worktree in a git repository. Click a folder to unfold it, and a file to open it beside the panes, where you can find (<kbd>⌘</kbd> <kbd>F</kbd>) in it and edit it. The file follows its changes while you read it. What git ignores shows faded, and `.git` doesn't show. Drag a file or folder onto a pane to type its path there, quoted for the pane's shell, as a file dropped from Finder or Explorer does. Drop files or folders from Finder or Explorer on a folder in the tree to copy them into it, on a file to copy them beside it, or below the rows to copy them into the root. If a name is already there, Kero asks whether to replace it or skip it. On a remote host this doesn't work yet.
++Press <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> for the Files tab: the folder of the pane you're in, its whole worktree in a git repository. Click a folder to unfold it, and a file to open it beside the panes, where you can find (<kbd>⌘</kbd> <kbd>F</kbd>) in it and edit it. The file follows its changes while you read it. What git ignores shows faded, and `.git` doesn't show. To open a file directly, press <kbd>⌘</kbd> <kbd>P</kbd> and type part of its name or path: it finds the files in the same folder, but not those git ignores. Drag a file or folder onto a pane to type its path there, quoted for the pane's shell, as a file dropped from Finder or Explorer does. Drop files or folders from Finder or Explorer on a folder in the tree to copy them into it, on a file to copy them beside it, or below the rows to copy them into the root. If a name is already there, Kero asks whether to replace it or skip it. On a remote host this doesn't work yet.
+ 
+ The buttons above the tree make a new file or folder at its top, and a file's or folder's menu (right-click) makes one in its folder, renames it, or deletes it. Type the name where it will show, and press <kbd>Return</kbd>: a name like `docs/notes.md` makes the folders in it too, and a new file opens beside the panes. Delete asks first, and moves what you delete to the Trash. On a remote host, which has no Trash to move it to, it's deleted for good.
+ 
+diff --git a/docs/ja/changes.md b/docs/ja/changes.md
+index 120a196..667c107 100644
+--- a/docs/ja/changes.md
++++ b/docs/ja/changes.md
+@@ -40,7 +40,7 @@ description: セッションの git ブランチと、エージェントが変
+ 
+ ## ファイル
+ 
+-<kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> を押すとファイルタブが表示されます。今いるペインのフォルダ、git リポジトリならワークツリー全体のツリーです。フォルダをクリックすると展開し、ファイルをクリックするとペインの横で開きます。検索（<kbd>⌘</kbd> <kbd>F</kbd>）や編集ができ、読んでいる間もファイルの変更に追従します。git が無視するものは薄く表示され、`.git` は表示されません。ファイルやフォルダをペインにドラッグすると、Finder やエクスプローラーからドロップしたときと同じように、そのパスがペインのシェルに合わせて引用されて入力されます。Finder やエクスプローラーからファイルやフォルダをツリーのフォルダにドロップするとその中に、ファイルにドロップするとその横に、行の下にドロップするとルートにコピーされます。同じ名前がすでにある場合は、置き換えるかスキップするかを確認します。リモートホストではまだ使えません。
++<kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> を押すとファイルタブが表示されます。今いるペインのフォルダ、git リポジトリならワークツリー全体のツリーです。フォルダをクリックすると展開し、ファイルをクリックするとペインの横で開きます。検索（<kbd>⌘</kbd> <kbd>F</kbd>）や編集ができ、読んでいる間もファイルの変更に追従します。git が無視するものは薄く表示され、`.git` は表示されません。ツリーで探さずにファイルを開くには、<kbd>⌘</kbd> <kbd>P</kbd> を押して名前やパスの一部を入力します。同じフォルダ内のファイルが見つかりますが、git が無視するものは含まれません。ファイルやフォルダをペインにドラッグすると、Finder やエクスプローラーからドロップしたときと同じように、そのパスがペインのシェルに合わせて引用されて入力されます。Finder やエクスプローラーからファイルやフォルダをツリーのフォルダにドロップするとその中に、ファイルにドロップするとその横に、行の下にドロップするとルートにコピーされます。同じ名前がすでにある場合は、置き換えるかスキップするかを確認します。リモートホストではまだ使えません。
+ 
+ ツリーの上のボタンで最上位に新しいファイルやフォルダを作れます。ファイルやフォルダのメニュー（右クリック）では、そのフォルダに作成したり、名前を変更したり、削除したりできます。表示される場所に名前を入力して <kbd>Return</kbd> を押します。`docs/notes.md` のような名前は途中のフォルダも作り、新しいファイルはペインの横で開きます。削除は先に確認され、ゴミ箱に移されます。移せるゴミ箱のないリモートホストでは、完全に削除されます。
+ 
+diff --git a/docs/zh/changes.md b/docs/zh/changes.md
+index 00f0533..41ae412 100644
+--- a/docs/zh/changes.md
++++ b/docs/zh/changes.md
+@@ -40,7 +40,7 @@ description: 在窗格旁查看会话的 git 分支，以及它的智能体逐
+ 
+ ## 文件
+ 
+-按 <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> 显示文件标签页：当前窗格所在的文件夹，在 git 仓库中则是整个 worktree。点击文件夹展开它，点击文件即可在窗格旁边打开，可以查找（<kbd>⌘</kbd> <kbd>F</kbd>）和编辑；阅读时文件的改动也会随之更新。git 忽略的内容显示为淡色，`.git` 不会显示。把文件或文件夹拖到窗格上，就会像从访达或资源管理器拖入文件那样，输入按该窗格的 shell 加好引号的路径。从访达或资源管理器把文件或文件夹拖到树中的文件夹上，会复制到其中；拖到文件上，会复制到它旁边；拖到行的下方，会复制到根目录。已有同名项目时，Kero 会询问替换还是跳过。远程主机上暂不支持。
++按 <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>E</kbd> 显示文件标签页：当前窗格所在的文件夹，在 git 仓库中则是整个 worktree。点击文件夹展开它，点击文件即可在窗格旁边打开，可以查找（<kbd>⌘</kbd> <kbd>F</kbd>）和编辑；阅读时文件的改动也会随之更新。git 忽略的内容显示为淡色，`.git` 不会显示。不想在树中查找时，按 <kbd>⌘</kbd> <kbd>P</kbd> 并输入文件名或路径的一部分即可打开文件：它会查找同一文件夹中的文件，但不包括 git 忽略的文件。把文件或文件夹拖到窗格上，就会像从访达或资源管理器拖入文件那样，输入按该窗格的 shell 加好引号的路径。从访达或资源管理器把文件或文件夹拖到树中的文件夹上，会复制到其中；拖到文件上，会复制到它旁边；拖到行的下方，会复制到根目录。已有同名项目时，Kero 会询问替换还是跳过。远程主机上暂不支持。
+ 
+ 文件树上方的按钮可以在最上层新建文件或文件夹；文件或文件夹的菜单（右键点击）可以在其所在文件夹中新建、重命名或删除。在它将出现的位置输入名称并按 <kbd>Return</kbd>：像 `docs/notes.md` 这样的名称会一并创建其中的文件夹，新文件会在窗格旁边打开。删除前会先询问，并移到废纸篓；在没有废纸篓可以移入的远程主机上，则会被永久删除。
+ 
+diff --git a/files.go b/files.go
+index 34684e8..e091214 100644
+--- a/files.go
++++ b/files.go
+@@ -236,31 +236,7 @@ func (a *App) filesSide(c *ui.Context, pal *palette, s *proto.Session) {
+ 			row.Drag(fileDrag{host: h.name, path: it.path})
+ 			a.dropTarget(row, pal, pid, it.path)
+ 		default:
+-			row := a.treeEntry(c, pal, it, it.path == shown, func() {
+-				s := a.session(sid)
+-				if s == nil {
+-					return
+-				}
+-				v := a.side.views[sid]
+-				if v != nil && v.file != nil && v.file.path == it.path {
+-					a.openView(s, sideFiles, nil) // the one it shows
+-					a.focusViewer()
+-					return
+-				}
+-				// In the place of the one it shows, saved first.
+-				var ts []editTarget
+-				if v != nil && v.file != nil {
+-					if t := a.fileTarget(v.file); t.dirty() {
+-						ts = append(ts, t)
+-					}
+-				}
+-				a.askToSave(ts, func() {
+-					if s := a.session(sid); s != nil {
+-						a.openView(s, sideFiles, &fileView{pane: pid, path: it.path, rel: it.rel})
+-						a.focusViewer()
+-					}
+-				})
+-			})
++			row := a.treeEntry(c, pal, it, it.path == shown, func() { a.openFile(sid, pid, it.path, it.rel) })
+ 			row.ContextMenu(func(m *ui.Menu) { a.entryMenu(m, s, pid, it) })
+ 			row.Drag(fileDrag{host: h.name, path: it.path})
+ 			a.dropTarget(row, pal, pid, it.parent)
+@@ -270,6 +246,34 @@ func (a *App) filesSide(c *ui.Context, pal *palette, s *proto.Session) {
+ 	a.dropTarget(tree, pal, pid, root)
+ }
+ 
++// openFile opens a file, rel in the Files' root, in a session's viewer; pid
++// is a pane of the host it is on.
++func (a *App) openFile(sid, pid, full, rel string) {
++	s := a.session(sid)
++	if s == nil {
++		return
++	}
++	v := a.side.views[sid]
++	if v != nil && v.file != nil && v.file.path == full {
++		a.openView(s, sideFiles, nil)
++		a.focusViewer()
++		return
++	}
++	// In the place of the one it shows, saved first.
++	var ts []editTarget
++	if v != nil && v.file != nil {
++		if t := a.fileTarget(v.file); t.dirty() {
++			ts = append(ts, t)
++		}
++	}
++	a.askToSave(ts, func() {
++		if s := a.session(sid); s != nil {
++			a.openView(s, sideFiles, &fileView{pane: pid, path: full, rel: rel})
++			a.focusViewer()
++		}
++	})
++}
++
+ // dropTarget makes an element of the Files tab take files dropped from
+ // the file manager, which go into dir (dropInto), showing it would while
+ // they are over it.
+diff --git a/internal/daemon/fs.go b/internal/daemon/fs.go
+index bd86b74..0aba967 100644
+--- a/internal/daemon/fs.go
++++ b/internal/daemon/fs.go
+@@ -100,6 +100,63 @@ func fsList(p proto.FSListParams) (proto.FSList, error) {
+ 	return out, nil
+ }
+ 
++// maxFiles bounds the files fs.files lists.
++const maxFiles = 50000
++
++// fsFiles lists the files in a directory and its folders, to find one by
++// name: a worktree's as git has them, else those a walk finds.
++func fsFiles(p proto.FSFilesParams) (proto.FSFiles, error) {
++	dir := hostPath(p.Dir, "")
++	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
++	defer cancel()
++	names, err := git.Files(ctx, dir)
++	if err != nil {
++		if names, err = walkFiles(ctx, dir); err != nil {
++			return proto.FSFiles{}, err
++		}
++	}
++	out := proto.FSFiles{Files: []string{}}
++	for _, name := range names {
++		if len(out.Files) >= maxFiles || ctx.Err() != nil {
++			break
++		}
++		// git lists files deleted since, submodules and links to folders too.
++		if st, err := os.Stat(filepath.Join(dir, filepath.FromSlash(name))); err == nil && !st.IsDir() {
++			out.Files = append(out.Files, name)
++		}
++	}
++	return out, nil
++}
++
++// walkFiles returns the files in dir and its folders, the nearest first,
++// but for those in hidden folders and node_modules. It stays out of the
++// folders of the home and of what holds it: macOS asks the user about some.
++func walkFiles(ctx context.Context, dir string) ([]string, error) {
++	entries, err := os.ReadDir(dir)
++	if err != nil {
++		return nil, err
++	}
++	deep := !proto.Within(filepath.Clean(proto.Home()), dir)
++	var files []string
++	folders := []string{""}
++	for len(folders) > 0 && len(files) < maxFiles && ctx.Err() == nil {
++		rel := folders[0]
++		folders = folders[1:]
++		if rel != "" {
++			entries, _ = os.ReadDir(filepath.Join(dir, filepath.FromSlash(rel)))
++		}
++		for _, e := range entries {
++			name := path.Join(rel, e.Name())
++			if !e.IsDir() {
++				files = append(files, name)
++			} else if deep && !strings.HasPrefix(e.Name(), ".") && e.Name() != "node_modules" {
++				folders = append(folders, name)
++			}
++		}
++	}
++	return files, nil
++}
++
+ func fsStat(p proto.FSStatParams) proto.FSStat {
+ 	path := hostPath(p.Path, p.Base)
+ 	st, err := os.Stat(path)
+diff --git a/internal/daemon/fs_test.go b/internal/daemon/fs_test.go
+index 68e78ad..ac0cb20 100644
+--- a/internal/daemon/fs_test.go
++++ b/internal/daemon/fs_test.go
+@@ -176,6 +176,47 @@ func TestFSListIgnored(t *testing.T) {
+ 	}
+ }
+ 
++// fs.files lists a worktree's files as git has them, and another folder's
++// by a walk, which goes no deeper than the home itself.
++func TestFSFiles(t *testing.T) {
++	if _, err := exec.LookPath("git"); err != nil {
++		t.Skip("no git")
++	}
++	dir := t.TempDir()
++	for _, name := range []string{"main.go", "gone.go", "src/a b.go", "src/.env", "debug.log", "node_modules/x/x.js", ".cache/c"} {
++		p := filepath.Join(dir, filepath.FromSlash(name))
++		os.MkdirAll(filepath.Dir(p), 0o755)
++		os.WriteFile(p, nil, 0o644)
++	}
++	check := func(want string) {
++		t.Helper()
++		l, err := fsFiles(proto.FSFilesParams{Dir: dir})
++		if err != nil {
++			t.Fatal(err)
++		}
++		if got := strings.Join(l.Files, ","); got != want {
++			t.Errorf("files %q, want %q", got, want)
++		}
++	}
++	check("debug.log,gone.go,main.go,src/.env,src/a b.go")
++	t.Setenv("HOME", dir)
++	t.Setenv("USERPROFILE", dir)
++	check("debug.log,gone.go,main.go")
++
++	os.WriteFile(filepath.Join(dir, ".gitignore"), []byte("node_modules/\n*.log\n"), 0o644)
++	for _, args := range [][]string{{"init", "-q"}, {"add", "main.go", "gone.go"}} {
++		if out, err := exec.Command("git", append([]string{"-C", dir}, args...)...).CombinedOutput(); err != nil {
++			t.Fatalf("git %v: %v: %s", args, err, out)
++		}
++	}
++	os.Remove(filepath.Join(dir, "gone.go"))
++	check(".cache/c,.gitignore,main.go,src/.env,src/a b.go")
++
++	if _, err := fsFiles(proto.FSFilesParams{Dir: filepath.Join(dir, "none")}); err == nil {
++		t.Error("a folder that is not there has files")
++	}
++}
++
+ // fs.write writes a file as it was read, keeping its mode, but not one
+ // changed meanwhile, unless forced.
+ func TestFSWrite(t *testing.T) {
+diff --git a/internal/daemon/rpc.go b/internal/daemon/rpc.go
+index c56fc08..5a77a34 100644
+--- a/internal/daemon/rpc.go
++++ b/internal/daemon/rpc.go
+@@ -575,6 +575,13 @@ func (d *Daemon) call(c *controlConn, method string, raw json.RawMessage) (any,
+ 		}
+ 		return fsList(p)
+ 
++	case "fs.files":
++		var p proto.FSFilesParams
++		if err := decode(&p); err != nil {
++			return nil, err
++		}
++		return fsFiles(p)
++
+ 	case "fs.stat":
+ 		var p proto.FSStatParams
+ 		if err := decode(&p); err != nil {
+diff --git a/internal/git/git.go b/internal/git/git.go
+index 46edc60..6be54d9 100644
+--- a/internal/git/git.go
++++ b/internal/git/git.go
+@@ -15,6 +15,7 @@ import (
+ 	"os/exec"
+ 	"path/filepath"
+ 	"runtime"
++	"slices"
+ 	"strconv"
+ 	"strings"
+ 	"sync"
+@@ -130,6 +131,19 @@ func Ignored(ctx context.Context, dir string, names []string) map[string]bool {
+ 	return ignored
+ }
+ 
++// Files returns the files in dir, a directory of a worktree, and in its
++// folders, with slashes: the tracked ones, and those git doesn't ignore.
++func Files(ctx context.Context, dir string) ([]string, error) {
++	out, err := run(ctx, dir, nil, "ls-files", "-z", "--cached", "--others", "--exclude-standard")
++	if err != nil {
++		return nil, err
++	}
++	files := strings.Split(strings.TrimRight(string(out), "\x00"), "\x00")
++	slices.Sort(files)
++	// A file in conflict is there once for each of its stages.
++	return slices.Compact(files), nil
++}
++
+ // Status is a worktree's branch and how its working tree differs from its
+ // HEAD.
+ type Status struct {
+diff --git a/internal/proto/remote.go b/internal/proto/remote.go
+index 385b92b..98faafc 100644
+--- a/internal/proto/remote.go
++++ b/internal/proto/remote.go
+@@ -128,6 +128,14 @@ type (
+ 		// asks.
+ 		Ignored bool `json:"ignored,omitempty"`
+ 	}
++	// FSFilesParams list the files in a directory of the host, those of its
++	// folders too, but for what git ignores.
++	FSFilesParams struct {
++		Dir string `json:"dir"`
++	}
++	FSFiles struct {
++		Files []string `json:"files"` // in Dir, with slashes
++	}
+ 	// FSStatParams ask about a path printed in a pane: relative to Base,
+ 	// the pane's directory, unless absolute; ~ and ~/… are the home's.
+ 	FSStatParams struct {
+diff --git a/locales/catalog_gen.go b/locales/catalog_gen.go
+index 387ce30..90a6040 100644
+--- a/locales/catalog_gen.go
++++ b/locales/catalog_gen.go
+@@ -1586,11 +1586,11 @@ func (msgs Messages) PaletteLabel() string {
+ 	return Catalog.Format(msgs.locale, "paletteLabel", nil)
+ }
+ 
+-// PalettePlaceholder says "Go to session or run a command…"
++// PalettePlaceholder says "Go to session, open a file, or run a command…"
+ // in the language the app shows.
+ func PalettePlaceholder() string { return In(i18n.Locale()).PalettePlaceholder() }
+ 
+-// PalettePlaceholder says "Go to session or run a command…"
++// PalettePlaceholder says "Go to session, open a file, or run a command…"
+ // in the language of msgs.
+ func (msgs Messages) PalettePlaceholder() string {
+ 	return Catalog.Format(msgs.locale, "palettePlaceholder", nil)
+diff --git a/locales/en.json b/locales/en.json
+index ae9d77d..1240b88 100644
+--- a/locales/en.json
++++ b/locales/en.json
+@@ -229,7 +229,7 @@
+   "paletteRestartServiceDetail": "Sessions start again where they were",
+   "paletteOpenInBrowser": "Open in Browser Pane",
+   "paletteLabel": "Go to Session",
+-  "palettePlaceholder": "Go to session or run a command…",
++  "palettePlaceholder": "Go to session, open a file, or run a command…",
+   "paletteNoMatches": "No matches",
+   "paletteCommands": "Commands",
+   "paletteConversations": "Recent Conversations",
+diff --git a/locales/ja.json b/locales/ja.json
+index e6dcd22..700afe5 100644
+--- a/locales/ja.json
++++ b/locales/ja.json
+@@ -153,7 +153,7 @@
+   "paletteRestartServiceDetail": "セッションは元の場所から再開します",
+   "paletteOpenInBrowser": "ブラウザペインで開く",
+   "paletteLabel": "セッションへ移動",
+-  "palettePlaceholder": "セッションへ移動、またはコマンドを実行…",
++  "palettePlaceholder": "セッションへ移動、ファイルを開く、またはコマンドを実行…",
+   "paletteNoMatches": "一致なし",
+   "paletteCommands": "コマンド",
+   "paletteConversations": "最近の会話",
+diff --git a/locales/zh-Hans.json b/locales/zh-Hans.json
+index f8a5a17..8c5ab87 100644
+--- a/locales/zh-Hans.json
++++ b/locales/zh-Hans.json
+@@ -153,7 +153,7 @@
+   "paletteRestartServiceDetail": "会话会在原处重新开始",
+   "paletteOpenInBrowser": "在浏览器面板中打开",
+   "paletteLabel": "前往会话",
+-  "palettePlaceholder": "前往会话或运行命令…",
++  "palettePlaceholder": "前往会话、打开文件或运行命令…",
+   "paletteNoMatches": "没有匹配项",
+   "paletteCommands": "命令",
+   "paletteConversations": "最近的对话",
+diff --git a/palette.go b/palette.go
+index 1f09c6c..3525aec 100644
+--- a/palette.go
++++ b/palette.go
+@@ -3,6 +3,7 @@ package main
+ import (
+ 	"cmp"
+ 	"math"
++	"path"
+ 	"slices"
+ 	"strings"
+ 	"time"
+@@ -17,8 +18,8 @@ import (
+ 	"kero/locales"
+ )
+ 
+-// paletteState is the command palette's: a field that finds sessions and
+-// commands as one types.
++// paletteState is the command palette's: a field that finds sessions,
++// files and commands as one types.
+ type paletteState struct {
+ 	open   bool
+ 	query  string
+@@ -31,8 +32,26 @@ type paletteState struct {
+ 	convs []hostConversation
+ 	only  bool
+ 	gen   int
++	files paletteFiles
++	// loading tells that files are yet to come; entered, that Return waits
++	// for them.
++	loading, entered bool
+ }
+ 
++// paletteFiles are the files in the folder the Files tab shows, as the
++// palette opened, and those of them the query found last.
++type paletteFiles struct {
++	host          *host
++	session, pane string
++	root          string
++	list          []string // in root, with slashes
++	query         string
++	found         []paletteItem
++}
++
++// maxPaletteFiles is how many files the palette shows, the best matches.
++const maxPaletteFiles = 50
++
+ // hostConversation is a conversation a host's kerod remembers.
+ type hostConversation struct {
+ 	host *host
+@@ -43,10 +62,11 @@ type hostConversation struct {
+ // the user types.
+ const recentConversations = 5
+ 
+-// paletteItem is a session or a command the palette offers.
++// paletteItem is a session, a file or a command the palette offers.
+ type paletteItem struct {
+ 	session *proto.Session
+ 	conv    *hostConversation
++	file    bool
+ 	title   string
+ 	detail  string
+ 	keys    string
+@@ -94,6 +114,75 @@ func (a *App) loadConversations() {
+ 	}
+ }
+ 
++// loadFiles asks the kerod of the session shown for the files the palette
++// finds. An older one can't tell.
++func (a *App) loadFiles() {
++	s := a.session(a.selected)
++	if s == nil {
++		return
++	}
++	p, root := a.filesRoot(s)
++	if root == "" {
++		return
++	}
++	h, gen := a.hostOf(p.ID), a.pal.gen
++	cl := h.cl
++	if cl == nil {
++		return
++	}
++	a.pal.loading = true
++	go func() {
++		var res proto.FSFiles
++		cl.Call("fs.files", proto.FSFilesParams{Dir: root}, &res)
++		a.update(func() {
++			if a.pal.gen == gen && a.pal.open {
++				a.pal.loading = false
++				a.pal.files = paletteFiles{host: h, session: s.ID, pane: p.ID, root: root, list: res.Files}
++			}
++		})
++	}()
++}
++
++// fileItems are the files the query finds, scored: by their names before
++// their paths, and either after a session or command found as well.
++func (a *App) fileItems() []paletteItem {
++	f := &a.pal.files
++	q := strings.ToLower(strings.TrimSpace(a.pal.query))
++	if q == "" || a.pal.only {
++		return nil
++	}
++	if q == f.query {
++		return f.found
++	}
++	f.query, f.found = q, nil
++	address := proto.IsAddress(q)
++	for _, rel := range f.list {
++		dir, name := path.Split(rel)
++		sc := max(fuzzy(q, rel)-50, fuzzy(q, name))
++		if sc < 0 {
++			continue
++		}
++		// A file's name reads as an address too, as main.go: the file that
++		// is there comes before the browser.
++		if address && strings.Contains(strings.ToLower(name), q) {
++			sc += math.MaxInt32
++		}
++		f.found = append(f.found, paletteItem{file: true, title: name, detail: strings.TrimSuffix(dir, "/"), score: sc,
++			run: func() {
++				full := f.host.joinPath(f.root, rel)
++				if f.host.windows() {
++					full = strings.ReplaceAll(full, "/", `\`)
++				}
++				a.openFile(f.session, f.pane, full, rel)
++			}})
++	}
++	slices.SortStableFunc(f.found, func(x, y paletteItem) int {
++		return cmp.Or(y.score-x.score, len(x.detail)-len(y.detail))
++	})
++	f.found = f.found[:min(len(f.found), maxPaletteFiles)]
++	return f.found
++}
++
+ // conversationItems are the palette's conversations: those no pane runs,
+ // as a session the palette has already shows them; all of them with only.
+ func (a *App) conversationItems() []paletteItem {
+@@ -231,6 +320,7 @@ func (a *App) paletteItems() []paletteItem {
+ const (
+ 	paletteSession = iota
+ 	paletteConversation
++	paletteFile
+ 	paletteCommand
+ )
+ 
+@@ -240,6 +330,8 @@ func (it *paletteItem) kind() int {
+ 		return paletteSession
+ 	case it.conv != nil:
+ 		return paletteConversation
++	case it.file:
++		return paletteFile
+ 	}
+ 	return paletteCommand
+ }
+@@ -320,6 +412,7 @@ func (a *App) paletteView(c *ui.Context, pal *palette) {
+ 		it.score = sc
+ 		items = append(items, it)
+ 	}
++	items = append(items, a.fileItems()...)
+ 	if a.pal.query != "" {
+ 		slices.SortStableFunc(items, func(x, y paletteItem) int { return y.score - x.score })
+ 	}
+@@ -338,10 +431,14 @@ func (a *App) paletteView(c *ui.Context, pal *palette) {
+ 		floating(panel.Width(600).MaxHeight(460).Radius(14).Background(pal.popover), pal).Clip().
+ 			Label(label)
+ 		ui.Row(c).Height(50).Shrink(0).Padding(0, 16).Gap(10).AlignItems(ui.Center).Children(func() {
+-			ui.Icon(c, searchIcon).Size(16, 16).TextColor(pal.textMuted)
++			if a.pal.entered {
++				ui.Spinner(c).Size(16, 16)
++			} else {
++				ui.Icon(c, searchIcon).Size(16, 16).TextColor(pal.textMuted)
++			}
+ 			in := ui.TextInputBase(c.Key("q"), &a.pal.query).Grow(1).FontSize(15).Placeholder(placeholder).AutoFocus()
+ 			if in.Changed() {
+-				a.pal.index, a.pal.reveal = 0, true
++				a.pal.index, a.pal.reveal, a.pal.entered = 0, true, false
+ 			}
+ 			if c.Shortcut(0, ui.KeyDown) || c.Shortcut(ui.Ctrl, ui.KeyN) {
+ 				a.pal.index, a.pal.reveal = min(a.pal.index+1, len(items)-1), true
+@@ -349,9 +446,16 @@ func (a *App) paletteView(c *ui.Context, pal *palette) {
+ 			if c.Shortcut(0, ui.KeyUp) || c.Shortcut(ui.Ctrl, ui.KeyP) {
+ 				a.pal.index, a.pal.reveal = max(a.pal.index-1, 0), true
+ 			}
+-			if (in.Submitted() || c.Shortcut(0, ui.KeyEnter)) && len(items) > 0 {
++			enter := in.Submitted() || c.Shortcut(0, ui.KeyEnter)
++			if enter && a.pal.loading && !a.pal.entered && a.pal.index == 0 && a.pal.query != "" {
++				a.pal.entered, enter = true, false // pressed again, it doesn't wait
++			}
++			if (enter || a.pal.entered && !a.pal.loading) && len(items) > 0 {
+ 				chosen = items[a.pal.index].run
+ 			}
++			if !a.pal.loading {
++				a.pal.entered = false
++			}
+ 		})
+ 		list := ui.Scroll(c.Key("results")).Grow(1).MinHeight(0).Padding(6).TrackScroll(&a.pal.scroll)
+ 		reveal := a.pal.reveal
+@@ -391,6 +495,8 @@ func (a *App) paletteView(c *ui.Context, pal *palette) {
+ 						statusIcon(c, pal, it.session.Status, it.session.Unread, 14)
+ 					case paletteConversation:
+ 						ui.Icon(c, programIcon(&proto.Pane{Agent: it.conv.Agent})).Size(14, 14).TextColor(pal.textFaint)
++					case paletteFile:
++						fileIconImage(c, pal, it.title, false, false).Size(14, 14)
+ 					default:
+ 						ui.Icon(c, returnIcon).Size(14, 14).TextColor(pal.textFaint)
+ 					}
+diff --git a/palette_test.go b/palette_test.go
+index d13c495..1cdb401 100644
+--- a/palette_test.go
++++ b/palette_test.go
+@@ -6,6 +6,7 @@ import (
+ 	"github.com/egoist/mygo/i18n"
+ 	"github.com/egoist/mygo/ui"
+ 
++	"kero/internal/proto"
+ 	"kero/locales"
+ )
+ 
+@@ -131,3 +132,107 @@ func TestConfirmEscapeCancels(t *testing.T) {
+ 		t.Fatalf("Escape ran the action %v and left the confirmation %v", ran, a.confirm)
+ 	}
+ }
++
++// The palette finds the files of the Files tab's folder once the user
++// types, by name before path, and opens one in the viewer, with the
++// keyboard.
++func TestPaletteFiles(t *testing.T) {
++	a := testApp(t)
++	tt := ui.NewTester(a.view, 1280, 720)
++	long := "backend/src/main/java/com/example/enterprise/application/build/module/internal"
++	open := func(query string) {
++		t.Helper()
++		a.openPalette()
++		a.pal.files = paletteFiles{host: a.local(), session: "s1", pane: "a", root: "/tmp",
++			list: []string{"auth/session.txt", "cmd/main.go", "internal/auth.go", "main.go", "vendor/github.com/a.go", long + "/UI.java"}}
++		tt.Frame()
++		if tt.HasText("auth.go") {
++			t.Fatal("files show before the user types")
++		}
++		tt.Type(query)
++		tt.Frame()
++	}
++	open("auth")
++	if got := a.fileItems(); len(got) != 2 || got[0].title != "auth.go" || got[0].detail != "internal" {
++		t.Fatalf("auth finds %+v", got)
++	}
++	if !tt.HasText("auth.go") {
++		t.Fatalf("auth.go doesn't show; texts %q", tt.Texts())
++	}
++	shot(t, tt, "palette-files")
++
++	open("ui")
++	if got := a.fileItems(); len(got) == 0 || got[0].title != "UI.java" {
++		t.Errorf("ui doesn't find UI.java in a long path: %+v", got)
++	}
++	open("github.com")
++	file, _ := tt.Find("a.go")
++	if browser, ok := tt.Find(locales.PaletteOpenInBrowser()); !ok || browser.Y > file.Y {
++		t.Errorf("a folder named as the address comes before the browser: %v, %v", file, browser)
++	}
++
++	open("main.go")
++	tt.Key(0, ui.KeyEnter)
++	tt.Frame()
++	tt.Frame()
++	v := a.viewOf(a.session("s1"))
++	if v == nil || v.file == nil || v.file.path != "/tmp/main.go" || v.file.rel != "main.go" {
++		t.Fatalf("main.go opened %+v", v)
++	}
++	if a.pal.open || !a.side.focused {
++		t.Errorf("the palette stayed open %v, the viewer has the keyboard %v", a.pal.open, a.side.focused)
++	}
++}
++
++// A file of a Windows host opens by its path there.
++func TestPaletteFilesWindows(t *testing.T) {
++	a := testApp(t)
++	w := &host{name: "win", info: proto.HostInfo{OS: "windows"}}
++	a.pal.query = "auth"
++	a.pal.files = paletteFiles{host: w, session: "s1", pane: "a", root: `C:\src`, list: []string{"internal/auth.go"}}
++	a.fileItems()[0].run()
++	if f := a.viewOf(a.session("s1")).file; f.path != `C:\src\internal\auth.go` || f.rel != "internal/auth.go" {
++		t.Errorf("opened %q, %q", f.path, f.rel)
++	}
++}
++
++// Return waits for the files, unless pressed again or on a row the user
++// went to.
++func TestPaletteReturnWaitsForFiles(t *testing.T) {
++	for _, c := range []struct {
++		name, query string
++		keys        []ui.Key
++		waits       bool
++	}{
++		{"once", "main.go", []ui.Key{ui.KeyEnter}, true},
++		{"twice", "demo", []ui.Key{ui.KeyEnter, ui.KeyEnter}, false},
++		{"on another row", "demo", []ui.Key{ui.KeyDown, ui.KeyEnter}, false},
++	} {
++		t.Run(c.name, func(t *testing.T) {
++			a := testApp(t)
++			tt := ui.NewTester(a.view, 1280, 720)
++			a.openPalette()
++			a.pal.loading = true
++			tt.Frame()
++			tt.Type(c.query)
++			tt.Frame()
++			for _, k := range c.keys {
++				tt.Key(0, k)
++				tt.Frame()
++			}
++			if a.pal.open != c.waits {
++				t.Fatalf("the palette is open: %v", a.pal.open)
++			}
++			if !c.waits {
++				return
++			}
++			a.pal.loading = false
++			a.pal.files = paletteFiles{host: a.local(), session: "s1", pane: "a", root: "/tmp", list: []string{"main.go"}}
++			tt.Frame()
++			tt.Frame()
++			if v := a.viewOf(a.session("s1")); a.pal.open || v == nil || v.file == nil || v.file.rel != "main.go" {
++				t.Errorf("Return didn't open the file as it came: %+v", v)
++			}
++		})
++	}
++}

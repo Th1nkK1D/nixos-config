@@ -1,5 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 let
+  llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # Blocks until the DMS tray host is actually on the session bus.
   # Exits 0 on timeout so a broken DMS never blocks app startup.
   # Absolute paths on purpose: an unresolved `seq` would expand to an empty
@@ -27,6 +28,11 @@ in
           # Kero rewrites its own copy of the skill at runtime and links to it; this
           # one comes from the installed package instead
           ".claude/skills/kero/SKILL.md".source = "${pkgs.kero}/share/kero/skills/kero/SKILL.md";
+          ".agents/skills/agent-browser".source =
+            "${llmAgents.agent-browser}/share/agent-browser/skills/agent-browser";
+          ".agents/skills/ax".source = "${llmAgents.ax.src}/skills/ax";
+          ".pi/agent/skills/codiff".source = "${pkgs.codiff}/lib/codiff/pi/skills/codiff";
+          ".agents/skills/kero/SKILL.md".source = "${pkgs.kero}/share/kero/skills/kero/SKILL.md";
           # Apply default dark style to KDE app
           ".config/kdeglobals".text = ''
             [Colors:Window]

@@ -31,7 +31,7 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "codiff";
-  version = "2.6.1";
+  version = "2.6.3";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -40,14 +40,14 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "nkzw-tech";
     repo = "codiff";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-d4/smkR5UC2EAZ84LW7ka1zvPTf1Iy4ArdkM6g4XbQ8=";
+    hash = "sha256-R6NN3Hastm9LM1xh+Erdq+aUsyeexEQZKOJ7yVy66+0=";
   };
 
   pnpmDeps = fetchPnpmDeps {
     inherit (finalAttrs) pname version src;
     pnpm = pnpm_12;
     fetcherVersion = 5;
-    hash = "sha256-xPKPkuTW5vw7snPEcRYmLC3I+XsCC4lUevE94SiySZQ=";
+    hash = "sha256-nWaVeNPHaxP6T6N1U1FJ5OIrJ+9hKZHhxJK79iMgUuI=";
   };
 
   nativeBuildInputs = [

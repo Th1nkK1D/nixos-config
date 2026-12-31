@@ -32,7 +32,10 @@
       enable = true;
       flake = "/home/lkz/Repositories/nixos-config";
     };
-    niri.enable = true;
+    niri = {
+      enable = true;
+      useNautilus = false;
+    };
     nix-ld = {
       enable = true;
       # stdenv.cc.cc.lib + zlib: pip-installed torch/numpy wheels need a 64-bit

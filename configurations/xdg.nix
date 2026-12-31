@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ lib, pkgs, ... }:
 {
   xdg = {
     mime.defaultApplications."inode/directory" = "io.github.lgse.Strata.desktop";
@@ -14,7 +14,7 @@
           "gnome"
           "gtk"
         ];
-        niri."org.freedesktop.impl.portal.FileChooser" = [ "strata" ];
+        niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [ "strata" ];
       };
     };
   };

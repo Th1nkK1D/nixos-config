@@ -29,6 +29,134 @@
         "type": "github"
       }
     },
+    "dms-calculator": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796072343,
+        "narHash": "sha256-F03y+758ISswbJ4SquIza4yD4dvgSVQTe/YFeB0MWIg=",
+        "owner": "rochacbruno",
+        "repo": "DankCalculator",
+        "rev": "de63b2a40b823d6c08fb17dcf772251cf697e1e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rochacbruno",
+        "repo": "DankCalculator",
+        "type": "github"
+      }
+    },
+    "dms-cat-widget": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1776072445,
+        "narHash": "sha256-KD2G805Hq0K9aPW9Aq4hNo2XKji4kzdc24M4AcRhsPk=",
+        "owner": "xi-ve",
+        "repo": "cat-dms",
+        "rev": "eb7b5138b672be3c06445dd80de6bc30c3076030",
+        "type": "github"
+      },
+      "original": {
+        "owner": "xi-ve",
+        "repo": "cat-dms",
+        "type": "github"
+      }
+    },
+    "dms-claude-code-usage": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1792587106,
+        "narHash": "sha256-uBYPClJemdY8ipWA9bAGnZWY4iJoN6EWtJilb6Qw8iE=",
+        "owner": "titeya",
+        "repo": "dms-claudecode",
+        "rev": "d83dd137ee68480b85c733f5920fa24e6f9904b5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "titeya",
+        "repo": "dms-claudecode",
+        "type": "github"
+      }
+    },
+    "dms-docker-manager": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796144390,
+        "narHash": "sha256-6S78NAbcrHifUe+UMtHS9+dyR/eE/SCs0R6H0oeaERo=",
+        "owner": "LuckShiba",
+        "repo": "DmsDockerManager",
+        "rev": "65a705b57639822720893123b5af88142291dde4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "LuckShiba",
+        "repo": "DmsDockerManager",
+        "type": "github"
+      }
+    },
+    "dms-emoji-launcher": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798683026,
+        "narHash": "sha256-mmQc+pcO0zW1bQNTk3BlXfqMvwqmz/L8+043a6neIqI=",
+        "owner": "devnullvoid",
+        "repo": "dms-emoji-launcher",
+        "rev": "b24315e6958d5d226c80f2a6aee7d2199e63428b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "devnullvoid",
+        "repo": "dms-emoji-launcher",
+        "type": "github"
+      }
+    },
+    "dms-lenovo-battery": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796632493,
+        "narHash": "sha256-bJ/6F3wzoQNe8RMuq6MSGXCH3PT/27cOxxQknA3nsSY=",
+        "owner": "neoscaler",
+        "repo": "dms-lenovo-battery-settings",
+        "rev": "4dc528411a2c6e5872bad21b0df42d074ded07a4",
+        "type": "github"
+      },
+      "original": {
+        "owner": "neoscaler",
+        "repo": "dms-lenovo-battery-settings",
+        "type": "github"
+      }
+    },
+    "dms-plugins": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798433184,
+        "narHash": "sha256-GTO2JJ6U2OP2XiiIEfZv4g8k60bQQWVFqiMp2MLXYxc=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
+        "rev": "e48729c399fa81468e5425c0a5b2a1ca1da86138",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-plugins",
+        "type": "github"
+      }
+    },
+    "dms-plugins-hthienloc": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798566747,
+        "narHash": "sha256-QgAsblxLXATvYiGrJtELeBE759ZyBUP8dVfaB9L7CIY=",
+        "owner": "hthienloc",
+        "repo": "dms-plugins",
+        "rev": "a5bcc5ab52cda12d728a009af80cbfdfb20c7bca",
+        "type": "github"
+      },
+      "original": {
+        "owner": "hthienloc",
+        "repo": "dms-plugins",
+        "type": "github"
+      }
+    },
     "flake-parts": {
       "inputs": {
         "nixpkgs-lib": [
@@ -185,6 +313,14 @@
     },
     "root": {
       "inputs": {
+        "dms-calculator": "dms-calculator",
+        "dms-cat-widget": "dms-cat-widget",
+        "dms-claude-code-usage": "dms-claude-code-usage",
+        "dms-docker-manager": "dms-docker-manager",
+        "dms-emoji-launcher": "dms-emoji-launcher",
+        "dms-lenovo-battery": "dms-lenovo-battery",
+        "dms-plugins": "dms-plugins",
+        "dms-plugins-hthienloc": "dms-plugins-hthienloc",
         "helium": "helium",
         "home-manager": "home-manager",
         "hylki": "hylki",

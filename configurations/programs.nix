@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  ...
+}:
 {
   programs = {
     dconf.enable = true;
@@ -7,6 +12,18 @@
       enable = true;
       excludePackages = with pkgs; [ matugen ];
       systemd.enable = true;
+      plugins = {
+        bongoCat.src = "${inputs.dms-plugins-hthienloc}/bongoCat";
+        calculator.src = inputs.dms-calculator;
+        catWidget.src = inputs.dms-cat-widget;
+        claudeCodeUsage.src = inputs.dms-claude-code-usage;
+        dankKDEConnect.src = "${inputs.dms-plugins}/DankKDEConnect";
+        dmsLenovoBatterySettings.src = inputs.dms-lenovo-battery;
+        dockerManager.src = inputs.dms-docker-manager;
+        emojiLauncher.src = inputs.dms-emoji-launcher;
+        niriDS.src = "${inputs.dms-plugins-hthienloc}/niriDS";
+        quickCapture.src = "${inputs.dms-plugins-hthienloc}/quickCapture";
+      };
     };
     gnome-disks.enable = true;
     gpu-screen-recorder.enable = true;

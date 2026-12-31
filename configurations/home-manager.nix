@@ -1,5 +1,13 @@
-{ pkgs, inputs, ... }:
+{
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 let
+  autostartEntry =
+    name: attrs:
+    "${pkgs.makeDesktopItem (attrs // { inherit name; })}/share/applications/${name}.desktop";
   llmAgents = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
   # Blocks until the DMS tray host is actually on the session bus.
   # Exits 0 on timeout so a broken DMS never blocks app startup.
@@ -70,6 +78,39 @@ in
             [Unit]
             Before=dms.service
           '';
+        };
+      };
+      xdg.autostart = {
+        enable = true;
+        entries = lib.mapAttrsToList autostartEntry {
+          beepertexts = {
+            desktopName = "Beeper";
+            exec = "beeper %U";
+            icon = "beepertexts";
+          };
+          "co.hyprlab.Hylki" = {
+            desktopName = "Hylki";
+            exec = "hylki --hidden";
+          };
+          "com.danklinux.dankcalendar" = {
+            desktopName = "Dank Calendar";
+            exec = "dcal run -d --hidden";
+            icon = "com.danklinux.dankcalendar";
+          };
+          keybase_autostart = {
+            desktopName = "Keybase";
+            exec = "env KEYBASE_AUTOSTART=1 run_keybase";
+          };
+          msga = {
+            desktopName = "MSGA";
+            exec = "msga --start-minimized %u";
+            icon = "msga";
+          };
+          yapfast = {
+            desktopName = "Yapfast";
+            exec = "yapfast --background";
+            icon = "io.github.yapfast.Yapfast";
+          };
         };
       };
       dconf = {
